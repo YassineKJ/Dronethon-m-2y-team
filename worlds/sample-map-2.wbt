@@ -13,7 +13,7 @@ EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/project
 EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/hospital/protos/MedicineBottle.proto"
 EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/vehicles/protos/bmw/BmwX5.proto"
 EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/telephone/protos/Telephone.proto"
-EXTERNPROTO "../protos/Mavic2Pro.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/dji/mavic/protos/Mavic2Pro.proto"
 
 WorldInfo {
 }
@@ -89,20 +89,56 @@ CardboardBox {
 TableWithUmbrella {
   translation -7.79 -6.07 0
 }
-FireExtinguisher {
+# Fire Extinguisher - wrapped for recognition
+Solid {
   translation -7.95053 0.20514 0
   rotation 0 0 1 -1.047195307179586
+  name "fire extinguisher"
+  recognitionColors [1 0 0]
+  children [
+    FireExtinguisher {
+    }
+  ]
 }
-DEF flacon MedicineBottle {
+
+# Medicine Bottle - wrapped for recognition
+Solid {
   translation 7.14 -7.53 1.87
-  name "medicine bottle(1)"
+  name "medicine bottle"
+  recognitionColors [0.8 0.4 0.1]
+  children [
+    MedicineBottle {
+    }
+  ]
 }
+
 Can {
   translation -3.13 0.37 0.18
   rotation 0.4870580804890333 -0.22604503735518877 0.843610139411227 2.88205
 }
-Telephone {
+
+# Telephone - wrapped for recognition
+Solid {
   translation -8.05 -6.52 0.95
+  name "telephone"
+  recognitionColors [0.2 0.2 0.2]
+  children [
+    Telephone {
+    }
+  ]
 }
+
+# Drone with camera recognition enabled
 Mavic2Pro {
+  cameraSlot [
+    Camera {
+      width 400
+      height 240
+      recognition Recognition {
+        maxRange 50
+        maxObjects 10
+        occlusion TRUE
+      }
+    }
+  ]
 }

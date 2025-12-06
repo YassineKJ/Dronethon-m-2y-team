@@ -6,7 +6,7 @@ EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/project
 EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/factory/fire_extinguisher/protos/FireExtinguisher.proto"
 EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/hospital/protos/MedicineBottle.proto"
 EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/telephone/protos/Telephone.proto"
-EXTERNPROTO "../protos/Mavic2Pro.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/dji/mavic/protos/Mavic2Pro.proto"
 EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/factory/containers/protos/CardboardBox.proto"
 EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/kitchen/fridge/protos/Fridge.proto"
 EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/chairs/protos/OfficeChair.proto"
@@ -78,19 +78,54 @@ Fridge {
   rotation 0 0 1 -0.2618053071795865
   name "fridge(1)"
 }
-FireExtinguisher {
+# Fire Extinguisher - wrapped for recognition
+Solid {
   translation -7.95053 7.09514 0
   rotation 0 0 1 -1.5707953071795862
+  name "fire extinguisher"
+  recognitionColors [1 0 0]
+  children [
+    FireExtinguisher {
+    }
+  ]
 }
-DEF flacon MedicineBottle {
+
+# Medicine Bottle - wrapped for recognition
+Solid {
   translation 7.14 -7.53 0.06
-  name "medicine bottle(1)"
+  name "medicine bottle"
+  recognitionColors [0.8 0.4 0.1]
+  children [
+    MedicineBottle {
+    }
+  ]
 }
-Telephone {
+
+# Telephone - wrapped for recognition
+Solid {
   translation -7.23438 -7.66706 1.21
   rotation 0 0 1 1.0472
+  name "telephone"
+  recognitionColors [0.2 0.2 0.2]
+  children [
+    Telephone {
+    }
+  ]
 }
+
+# Drone with camera recognition enabled
 Mavic2Pro {
+  cameraSlot [
+    Camera {
+      width 400
+      height 240
+      recognition Recognition {
+        maxRange 50
+        maxObjects 10
+        occlusion TRUE
+      }
+    }
+  ]
 }
 CardboardBox {
   translation -7.56 -8.01 0.3

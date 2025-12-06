@@ -21,17 +21,52 @@ TexturedBackgroundLight {
 RectangleArena {
   floorSize 20 20
 }
-FireExtinguisher {
+# Fire Extinguisher - wrapped for recognition
+Solid {
   translation -3.77053 6.63514 0
   rotation 0 0 1 -1.5707953071795862
+  name "fire extinguisher"
+  recognitionColors [1 0 0]
+  children [
+    FireExtinguisher {
+    }
+  ]
 }
-DEF flacon MedicineBottle {
+
+# Medicine Bottle - wrapped for recognition
+Solid {
   translation 3.13 2.56 0.06
-  name "medicine bottle(1)"
+  name "medicine bottle"
+  recognitionColors [0.8 0.4 0.1]
+  children [
+    MedicineBottle {
+    }
+  ]
 }
-Telephone {
+
+# Telephone - wrapped for recognition
+Solid {
   translation -0.660444 -9.88061 1.21
   rotation 0 0 1 1.0472
+  name "telephone"
+  recognitionColors [0.2 0.2 0.2]
+  children [
+    Telephone {
+    }
+  ]
 }
+
+# Drone with camera recognition enabled
 Mavic2Pro {
+  cameraSlot [
+    Camera {
+      width 400
+      height 240
+      recognition Recognition {
+        maxRange 50
+        maxObjects 10
+        occlusion TRUE
+      }
+    }
+  ]
 }
